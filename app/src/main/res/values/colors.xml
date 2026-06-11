@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background_dark">#2D3748</color>
+    <color name="surface_dark">#3A4A5C</color>
+    <color name="surface_card">#4A5568</color>
+    <color name="coral">#FF6B6B</color>
+    <color name="purple">#6B46C1</color>
+    <color name="purple_light">#805AD5</color>
+    <color name="purple_dark">#553C9A</color>
+    <color name="green_active">#48BB78</color>
+    <color name="red_offline">#FC8181</color>
+    <color name="amber_warn">#ED8936</color>
+    <color name="white">#FFFFFF</color>
+    <color name="text_secondary">#A0AEC0</color>
+    <color name="batt_green">#68D391</color>
+    <color name="batt_yellow">#F6E05E</color>
+    <color name="batt_red">#FC8181</color>
+    <color name="dot_green">#48BB78</color>
+    <color name="dot_red">#FC8181</color>
+    <!-- Needed by adaptive icon directly -->
+    <color name="ic_launcher_background">#6B46C1</color>
+</resources>

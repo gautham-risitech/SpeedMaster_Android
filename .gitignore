@@ -1,0 +1,17 @@
+# Gradle
+.gradle/
+build/
+app/build/
+
+# Local Android Studio config
+*.iml
+.idea/
+local.properties
+*.DS_Store
+
+# Key files (never push these)
+*.jks
+*.keystore
+
+# Navigation safe args generated code
+app/src/main/java/com/speedmaster/**/Safe*.java

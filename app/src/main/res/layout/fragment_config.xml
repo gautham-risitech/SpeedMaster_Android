@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screen 2: All drill configuration in one place.
+     Sections shown/hidden dynamically based on drill mode. -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_dark"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Back + Title row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="8dp">
+
+            <Button
+                android:id="@+id/btnConfigBack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="← Back"
+                android:textColor="@color/text_secondary"
+                style="@style/Widget.MaterialComponents.Button.TextButton" />
+
+            <TextView
+                android:id="@+id/tvConfigTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Corner Sequence"
+                android:textColor="@color/coral"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/tvConfigPlayerName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Player: —"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Court label -->
+        <TextView
+            android:id="@+id/tvCourtLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="← Left Court (L)        Right Court (R) →"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
+            android:gravity="center"
+            android:paddingBottom="16dp" />
+
+        <!-- ── COURT GRID: 3 rows × 2 columns (player perspective) ──
+             Player stands at bottom centre facing net (top).
+             L = Left of player = Left of screen.
+             R = Right of player = Right of screen. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <!-- Row 1: Front corners (near net) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginBottom="12dp">
+
+                <ToggleButton
+                    android:id="@+id/btnCornerL1"
+                    android:layout_width="120dp"
+                    android:layout_height="52dp"
+                    android:layout_marginEnd="40dp"
+                    android:textOff="L1"
+                    android:textOn="L1"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/corner_toggle_selector" />
+
+                <ToggleButton
+                    android:id="@+id/btnCornerR1"
+                    android:layout_width="120dp"
+                    android:layout_height="52dp"
+                    android:textOff="R1"
+                    android:textOn="R1"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/corner_toggle_selector" />
+            </LinearLayout>
+
+            <!-- Row 2: Mid corners -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginBottom="12dp">
+
+                <ToggleButton
+                    android:id="@+id/btnCornerL2"
+                    android:layout_width="120dp"
+                    android:layout_height="52dp"
+                    android:layout_marginEnd="40dp"
+                    android:textOff="L2"
+                    android:textOn="L2"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/corner_toggle_selector" />
+
+                <ToggleButton
+                    android:id="@+id/btnCornerR2"
+                    android:layout_width="120dp"
+                    android:layout_height="52dp"
+                    android:textOff="R2"
+                    android:textOn="R2"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/corner_toggle_selector" />
+            </LinearLayout>
+
+            <!-- Row 3: Back corners -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginBottom="24dp">
+
+                <ToggleButton
+                    android:id="@+id/btnCornerL3"
+                    android:layout_width="120dp"
+                    android:layout_height="52dp"
+                    android:layout_marginEnd="40dp"
+                    android:textOff="L3"
+                    android:textOn="L3"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/corner_toggle_selector" />
+
+                <ToggleButton
+                    android:id="@+id/btnCornerR3"
+                    android:layout_width="120dp"
+                    android:layout_height="52dp"
+                    android:textOff="R3"
+                    android:textOn="R3"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/corner_toggle_selector" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ── PATTERN ORDER (Pattern modes only — hidden by default) ── -->
+        <LinearLayout
+            android:id="@+id/patternOrderSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:paddingBottom="16dp">
+
+            <TextView
+                android:id="@+id/tvPatternOrder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tap corners in the order you want them"
+                android:textColor="@color/coral"
+                android:textSize="15sp"
+                android:gravity="center"
+                android:paddingBottom="8dp" />
+
+            <Button
+                android:id="@+id/btnClearPattern"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="Clear Pattern"
+                android:textColor="@color/text_secondary"
+                style="@style/Widget.MaterialComponents.Button.TextButton" />
+        </LinearLayout>
+
+        <!-- ── SETS STEPPER (Corner Sequence / Pattern) ── -->
+        <LinearLayout
+            android:id="@+id/setsSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:paddingBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Number of Sets"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:layout_marginEnd="24dp" />
+
+            <ImageButton
+                android:id="@+id/btnSetsDecrement"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@android:drawable/ic_input_delete"
+                android:background="@drawable/btn_stepper_bg"
+                android:contentDescription="Decrease sets" />
+
+            <TextView
+                android:id="@+id/tvSetsValue"
+                android:layout_width="60dp"
+                android:layout_height="wrap_content"
+                android:text="1"
+                android:textColor="@color/coral"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <ImageButton
+                android:id="@+id/btnSetsIncrement"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@android:drawable/ic_input_add"
+                android:background="@drawable/btn_stepper_bg"
+                android:contentDescription="Increase sets" />
+        </LinearLayout>
+
+        <!-- ── TOTAL CORNERS STEPPER (Corner Random) ── -->
+        <LinearLayout
+            android:id="@+id/totalCornersSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:visibility="gone"
+            android:paddingBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Total Corners"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:layout_marginEnd="24dp" />
+
+            <ImageButton
+                android:id="@+id/btnTotalDecrement"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@android:drawable/ic_input_delete"
+                android:background="@drawable/btn_stepper_bg"
+                android:contentDescription="Decrease total" />
+
+            <TextView
+                android:id="@+id/tvTotalCornersValue"
+                android:layout_width="60dp"
+                android:layout_height="wrap_content"
+                android:text="6"
+                android:textColor="@color/coral"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <ImageButton
+                android:id="@+id/btnTotalIncrement"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@android:drawable/ic_input_add"
+                android:background="@drawable/btn_stepper_bg"
+                android:contentDescription="Increase total" />
+        </LinearLayout>
+
+        <!-- ── DURATION STEPPER (Time modes) ── -->
+        <LinearLayout
+            android:id="@+id/durationSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:visibility="gone"
+            android:paddingBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Duration"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:layout_marginEnd="24dp" />
+
+            <ImageButton
+                android:id="@+id/btnDurationDecrement"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@android:drawable/ic_input_delete"
+                android:background="@drawable/btn_stepper_bg"
+                android:contentDescription="Decrease duration" />
+
+            <TextView
+                android:id="@+id/tvDurationValue"
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:text="60s"
+                android:textColor="@color/coral"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <ImageButton
+                android:id="@+id/btnDurationIncrement"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@android:drawable/ic_input_add"
+                android:background="@drawable/btn_stepper_bg"
+                android:contentDescription="Increase duration" />
+        </LinearLayout>
+
+        <!-- ── START DRILL BUTTON ── -->
+        <Button
+            android:id="@+id/btnStartDrill"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="16dp"
+            android:text="START DRILL"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            style="@style/Widget.SpeedMaster.Button.StartDrill" />
+
+    </LinearLayout>
+</ScrollView>

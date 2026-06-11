@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Active Drill Screen: CourtMapView (left) + live stats (right) -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_dark"
+    android:orientation="horizontal">
+
+    <!-- ── LEFT: Court map (60% width) ── -->
+    <com.speedmaster.ui.drill.CourtMapView
+        android:id="@+id/courtMapView"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="60" />
+
+    <!-- ── DIVIDER ── -->
+    <View
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:background="@color/surface_card" />
+
+    <!-- ── RIGHT: Live stats panel (40% width) ── -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="40"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp">
+
+        <!-- Last reaction time (large) -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="LAST REACTION"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
+            android:letterSpacing="0.1"
+            android:paddingBottom="4dp" />
+
+        <TextView
+            android:id="@+id/tvLastReaction"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Go!"
+            android:textColor="@color/coral"
+            android:textSize="48sp"
+            android:textStyle="bold"
+            android:paddingBottom="32dp" />
+
+        <!-- Hit counter -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PROGRESS"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
+            android:letterSpacing="0.1"
+            android:paddingBottom="4dp" />
+
+        <TextView
+            android:id="@+id/tvHitCounter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0"
+            android:textColor="@color/white"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:paddingBottom="32dp" />
+
+        <!-- Countdown timer (time modes only) -->
+        <LinearLayout
+            android:id="@+id/countdownSection"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="gone"
+            android:paddingBottom="32dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TIME LEFT"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:letterSpacing="0.1"
+                android:paddingBottom="4dp" />
+
+            <TextView
+                android:id="@+id/tvCountdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1:00"
+                android:textColor="@color/white"
+                android:textSize="40sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Abort button -->
+        <Button
+            android:id="@+id/btnAbort"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="16dp"
+            android:text="Abort Drill"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/red_offline"
+            style="@style/Widget.MaterialComponents.Button" />
+
+    </LinearLayout>
+</LinearLayout>
